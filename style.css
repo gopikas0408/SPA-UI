@@ -631,3 +631,267 @@ footer .flinks a:hover{color:var(--gold-soft); transform:translateX(3px);}
 
 .skip-link{position:absolute; left:-999px; top:0; background:var(--gold); color:var(--forest-deep); padding:12px 20px; z-index:9999; border-radius:0 0 10px 0; font-family:var(--heading); font-weight:600;}
 .skip-link:focus{left:0;}
+
+/* =========================================================
+   21. MOBILE-FIRST REDESIGN (true app-grade mobile experience)
+   Breakpoints covered: 320 / 360 / 375 / 390 / 414 / 430 / 768
+   ========================================================= */
+
+/* ---- Global safe-area + overflow guard (applies at all sizes) ---- */
+html, body{ max-width:100%; overflow-x:hidden; }
+*{ min-width:0; }
+body{
+  padding-top:env(safe-area-inset-top);
+  padding-left:env(safe-area-inset-left);
+  padding-right:env(safe-area-inset-right);
+}
+
+@media (max-width:768px){
+
+  .container{ padding:0 24px; width:100%; }
+  .section-pad{ padding:80px 0; }
+  section .container{ max-width:100%; }
+
+  h1{ font-size:clamp(30px,9vw,36px) !important; }
+  .section-head h2{ font-size:clamp(26px,7vw,32px); }
+  h3{ font-size:22px; }
+  h4{ font-size:18px; }
+  p{ font-size:16px; }
+  .eyebrow{ font-size:11px; }
+
+  /* ============= NAVBAR — 64px, glass, never overflows ============= */
+  header#navbar{
+    padding:0;
+    top:env(safe-area-inset-top);
+    padding-top:10px;
+  }
+  header#navbar .container{ padding:0 16px; }
+  header#navbar .nav-inner{
+    height:64px;
+    border-radius:20px;
+    padding:0 8px 0 14px;
+    box-shadow:var(--shadow-soft);
+  }
+  header#navbar.scrolled .nav-inner{ padding:0 8px 0 14px; }
+
+  .logo{ gap:8px; font-size:15px; min-width:0; flex-shrink:1; }
+  .logo .mark{ width:36px; height:36px; flex-shrink:0; }
+  .logo .mark svg{ width:16px; height:16px; }
+  .logo span{ font-size:14px; line-height:1.15; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .logo small{ font-size:8px; letter-spacing:.24em; }
+
+  .nav-links{ display:none !important; }
+
+  .nav-actions{ gap:6px; flex-shrink:0; }
+  .nav-actions .icon-btn{ width:38px; height:38px; }
+  .nav-actions .icon-btn svg{ width:16px; height:16px; }
+
+  /* Book Now becomes a compact circular icon button on mobile — no overflow, no wrapping */
+  .nav-actions > a.btn{
+    width:44px; height:44px; padding:0; border-radius:50%;
+    display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  }
+  .nav-actions > a.btn svg{ margin:0; width:18px; height:18px; }
+  .nav-actions > a.btn span, .nav-actions > a.btn::after{ display:none; }
+  /* hide the text node inside the Book Now link on mobile */
+  .nav-actions > a.btn{ font-size:0; }
+  .nav-actions > a.btn svg{ font-size:initial; }
+
+  .hamburger{ width:38px; height:38px; }
+
+  /* ============= MOBILE DRAWER ============= */
+  #mobileDrawer{
+    width:min(320px,84vw);
+    padding:calc(env(safe-area-inset-top) + 90px) 26px calc(env(safe-area-inset-bottom) + 30px);
+  }
+  #mobileDrawer a{ font-size:15.5px; padding:13px 4px; }
+  .drawer-utility{
+    display:flex; align-items:center; gap:10px; margin-bottom:22px; padding-bottom:22px; border-bottom:1px solid var(--border);
+  }
+  .drawer-utility .icon-btn{ width:42px; height:42px; }
+  .drawer-utility .icon-btn svg{ width:17px; height:17px; }
+
+  /* ============= HERO ============= */
+  #hero{
+    min-height:65vh;
+    height:auto;
+    padding-top:calc(env(safe-area-inset-top) + 96px);
+    display:flex; align-items:flex-end;
+  }
+  .hero-content{ padding:0 24px 40px; width:100%; }
+  .hero-content h1{ line-height:1.12; }
+  .hero-content p.sub{ font-size:16px; max-width:100%; margin-top:16px; }
+  .hero-eyebrow{ font-size:11px; letter-spacing:.24em; }
+  .hero-btns{ flex-direction:column; align-items:stretch; gap:12px; margin-top:28px; }
+  .hero-btns .btn{ width:100%; height:48px; font-size:15px; padding:0 20px; }
+  .music-toggle, .scroll-cue{ display:none; }
+
+  /* Glass search card — stacks perfectly, icons aligned inside fields */
+  .search-card{
+    display:flex; flex-direction:column; margin-top:28px; padding:20px; border-radius:24px; gap:14px;
+  }
+  .search-field{ width:100%; gap:6px; }
+  .search-field select, .search-field input{
+    width:100%; height:52px; padding:0 16px; border-radius:14px; font-size:15px;
+    -webkit-appearance:none; appearance:none;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='rgba(255,255,255,0.75)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+    background-repeat:no-repeat; background-position:right 14px center; background-size:16px;
+    padding-right:40px;
+  }
+  .search-field input[type="date"], .search-field input[type="time"]{ background-image:none; padding-right:16px; }
+  .search-card .btn{ width:100%; height:52px; border-radius:14px; }
+
+  /* ============= MARQUEE ============= */
+  .marquee-track span{ font-size:15px; gap:34px; }
+  .marquee-track{ gap:34px; }
+
+  /* ============= TABS ============= */
+  .tabs{ flex-wrap:nowrap; overflow-x:auto; -webkit-overflow-scrolling:touch; padding-bottom:6px; margin-bottom:32px; scrollbar-width:none; }
+  .tabs::-webkit-scrollbar{ display:none; }
+  .tab-btn{ flex-shrink:0; padding:10px 18px; font-size:12px; }
+
+  /* ============= CARDS — universal mobile card rules ============= */
+  .grid-treatments, .grid-therapists, .grid-products, .grid-blog,
+  .grid-membership, .grid-packages, .grid-wellness{
+    grid-template-columns:1fr !important;
+    gap:24px;
+  }
+  .t-card, .th-card, .prod-card, .b-card, .m-card, .p-card, .w-card{
+    width:100%; border-radius:24px; margin-bottom:0;
+  }
+  .t-media, .b-media{ aspect-ratio:16/9; height:auto; }
+  .th-media{ aspect-ratio:4/5; height:auto; }
+  .t-body, .b-body, .prod-body{ padding:20px; }
+  .t-body h4{ font-size:18px; }
+  .t-desc{ font-size:14.5px; }
+
+  .view-all-wrap .btn{ width:100%; }
+
+  /* ============= WHY CHOOSE US ============= */
+  .why-grid{ gap:36px; }
+  .why-media img{ height:340px; }
+  .why-float{ left:16px; bottom:16px; padding:14px 18px; gap:12px; }
+  .why-float .num{ font-size:26px; }
+  .why-float .lbl{ font-size:10.5px; max-width:110px; }
+  .why-list{ grid-template-columns:1fr; gap:20px; margin-top:28px; }
+
+  /* ============= GALLERY (masonry stays but heights normalized) ============= */
+  .gallery-grid{ column-count:2; column-gap:14px; }
+  .g-item{ margin-bottom:14px; border-radius:18px; }
+  .g-item img{ height:220px !important; }
+
+  /* ============= REVIEWS ============= */
+  .r-card{ width:82vw; max-width:320px; padding:22px; }
+  .reviews-track{ gap:16px; }
+  .reviews-track-wrap::before, .reviews-track-wrap::after{ width:36px; }
+
+  /* ============= BOOKING FORM — never wider than screen ============= */
+  .booking-grid{ gap:24px; }
+  .booking-form{
+    width:100%; max-width:100%; padding:20px; border-radius:24px;
+    box-sizing:border-box;
+  }
+  .form-row{ grid-template-columns:1fr; gap:16px; margin-bottom:16px; }
+  .field label{ font-size:11px; }
+  .field input, .field select, .field textarea{
+    width:100%; height:52px; padding:0 16px; border-radius:14px; font-size:15.5px; box-sizing:border-box;
+    -webkit-appearance:none; appearance:none;
+  }
+  .field select{
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b6b64' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+    background-repeat:no-repeat; background-position:right 16px center; background-size:16px; padding-right:42px;
+  }
+  .field input[type="date"], .field input[type="time"]{
+    padding-right:16px; /* native calendar/clock icon already sits inside input, never outside */
+  }
+  .field textarea{ height:100px; padding:14px 16px; }
+  .booking-form > button[type="submit"]{ height:52px; border-radius:14px; font-size:15px; margin-top:4px; }
+
+  .summary-card{ position:static; padding:26px; border-radius:24px; }
+  .coupon-row input, .coupon-row button{ height:48px; }
+
+  /* ============= CONTACT ============= */
+  .contact-grid{ gap:28px; }
+  .c-item{ padding:16px; border-radius:18px; }
+  .map-embed{ border-radius:20px; min-height:260px; }
+  .map-embed iframe{ min-height:260px; }
+
+  /* ============= PACKAGES / MEMBERSHIP ============= */
+  .packages-section .section-head, .section-head.center{ text-align:left; margin-left:0; }
+  .p-card, .m-card{ padding:28px 22px; }
+
+  /* ============= CTA STRIP ============= */
+  .cta-strip{ padding:36px 22px; border-radius:24px; }
+  .cta-strip h3{ font-size:22px; }
+
+  /* ============= FOOTER ============= */
+  footer{ padding-top:64px; }
+  .footer-grid{ gap:32px; padding-bottom:40px; }
+  .footer-bottom{ flex-direction:column; align-items:flex-start; padding-bottom:calc(24px + env(safe-area-inset-bottom)); }
+
+  /* ============= BODY CLEARANCE FOR FLOATING BOTTOM NAV ============= */
+  body{ padding-bottom:calc(86px + env(safe-area-inset-bottom)); }
+  footer{ padding-bottom:0; }
+
+  /* ============= LIGHTBOX mobile controls ============= */
+  #lightbox .lb-nav{ width:40px; height:40px; }
+  #lightbox .lb-close{ top:calc(env(safe-area-inset-top) + 16px); right:16px; }
+  #lightbox .lb-prev{ left:10px; } #lightbox .lb-next{ right:10px; }
+
+  /* ============= TOASTS ============= */
+  #toast-wrap{ left:16px; right:16px; bottom:calc(96px + env(safe-area-inset-bottom)); }
+  .toast{ max-width:100%; width:100%; }
+}
+
+@media (max-width:390px){
+  .container{ padding:0 20px; }
+  .hero-content{ padding:0 20px 32px; }
+  .logo span{ max-width:120px; }
+}
+
+@media (max-width:340px){
+  .logo span{ font-size:13px; max-width:96px; }
+  .logo small{ display:none; }
+  .nav-actions{ gap:4px; }
+}
+
+/* =========================================================
+   22. BOTTOM NAVIGATION — floating glass app bar (mobile only)
+   ========================================================= */
+#bottomNav{
+  display:none;
+}
+@media (max-width:768px){
+  #bottomNav{
+    display:flex; align-items:center; justify-content:space-around;
+    position:fixed; left:16px; right:16px; bottom:calc(14px + env(safe-area-inset-bottom));
+    height:72px; z-index:1600; border-radius:26px;
+    background:var(--glass-bg); border:1px solid var(--glass-border);
+    backdrop-filter:blur(20px) saturate(1.5); -webkit-backdrop-filter:blur(20px) saturate(1.5);
+    box-shadow:0 18px 44px -14px rgba(15,30,31,.32);
+    padding:0 6px;
+  }
+  .bn-item{
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;
+    flex:1; height:100%; color:var(--text-soft); position:relative; transition:color .3s var(--ease), transform .3s var(--ease);
+  }
+  .bn-item svg{ width:22px; height:22px; transition:transform .3s var(--ease); }
+  .bn-item span{ font-family:var(--heading); font-size:11px; font-weight:500; letter-spacing:.01em; }
+  .bn-item.active{ color:var(--gold); }
+  .bn-item.active svg{ transform:translateY(-2px); }
+  .bn-item.active::before{
+    content:''; position:absolute; top:2px; width:5px; height:5px; border-radius:50%; background:var(--gold);
+  }
+  .bn-item:active{ transform:scale(.9); }
+
+  /* Center "Book" tab is elevated and gold-filled, like a premium app FAB */
+  .bn-item.bn-cta{ color:var(--forest-deep); }
+  .bn-item.bn-cta .bn-fab{
+    width:48px; height:48px; border-radius:50%; background:linear-gradient(135deg,var(--gold),var(--gold-soft));
+    display:flex; align-items:center; justify-content:center; margin-top:-26px;
+    box-shadow:0 10px 24px -6px rgba(212,175,55,.6); border:4px solid var(--bg);
+  }
+  .bn-item.bn-cta .bn-fab svg{ width:20px; height:20px; color:var(--forest-deep); }
+  .bn-item.bn-cta span{ margin-top:-2px; color:var(--text-soft); }
+  .bn-item.bn-cta.active span{ color:var(--gold); }
+}
