@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Serenity & Stone — Luxury Spa & Wellness Sanctuary</title>
+<meta name="description" content="A private sanctuary for rest, ritual, and renewal. Certified therapists, organic rituals, and quiet luxury.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./style.css">
+
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+<style>
+</style>
+</head>
+<body>
+
+<a href="#main" class="skip-link">Skip to content</a>
+<div id="scrollbar"></div>
+
+<!-- LOADER -->
+<div id="loader" aria-hidden="true">
+  <div class="loader-mark">Serenity &amp; Stone</div>
+  <div class="loader-ring"></div>
+</div>
+
+<!-- TOASTS -->
+<div id="toast-wrap"></div>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Gallery image preview">
+  <button class="lb-close" id="lbClose" aria-label="Close preview"><svg><use href="#i-x"/></svg></button>
+  <button class="lb-nav lb-prev" id="lbPrev" aria-label="Previous image"><svg><use href="#i-chevron-left"/></svg></button>
+  <img id="lbImg" src="" alt="">
+  <button class="lb-nav lb-next" id="lbNext" aria-label="Next image"><svg><use href="#i-chevron-right"/></svg></button>
+  <div class="lb-caption" id="lbCaption"></div>
+</div>
+
+<!-- NAVBAR -->
+<header id="navbar">
+  <div class="container">
+    <nav class="nav-inner" aria-label="Primary">
+      <a href="#hero" class="logo">
+        <span class="mark"><i data-lucide="flower-2"></i></span>
+        <span>Serenity<br><small>&amp; STONE SPA</small></span>
+      </a>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#hero" class="active">Home<span class="dot"></span></a>
+        <a href="#treatments">Treatments<span class="dot"></span></a>
+        <a href="#packages">Packages<span class="dot"></span></a>
+        <a href="#wellness">Wellness<span class="dot"></span></a>
+        <a href="#therapists">Therapists<span class="dot"></span></a>
+        <a href="#gallery">Gallery<span class="dot"></span></a>
+        <a href="#membership">Membership<span class="dot"></span></a>
+        <a href="#contact">Contact<span class="dot"></span></a>
+      </div>
+
+      <div class="nav-actions">
+        <button class="icon-btn theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+          <svg class="moon"><use href="#i-moon"/></svg>
+          <svg class="sun"><use href="#i-sun"/></svg>
+        </button>
+        <a href="#booking" class="btn btn-gold btn-sm btn-ripple">
+          <svg><use href="#i-calendar"/></svg>Book Now
+        </a>
+        <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<div id="drawerOverlay"></div>
+<nav id="mobileDrawer" aria-label="Mobile">
+  <a href="#hero">Home</a>
+  <a href="#treatments">Treatments</a>
+  <a href="#packages">Spa Packages</a>
+  <a href="#wellness">Wellness</a>
+  <a href="#therapists">Therapists</a>
+  <a href="#gallery">Gallery</a>
+  <a href="#membership">Membership</a>
+  <a href="#contact">Contact</a>
+  <a href="#booking" class="btn btn-gold btn-ripple"><svg><use href="#i-calendar"/></svg>Book Appointment</a>
+</nav>
+
+<main id="main">
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <button class="music-toggle" id="musicToggle" aria-label="Toggle ambient sound">
+    <svg><use href="#i-volume-x"/></svg>
+    <span class="bars"><i></i><i></i><i></i></span>
+  </button>
+  <div class="scroll-cue"><span>Scroll</span><div class="line"></div></div>
+
+  <div class="container hero-content">
+    <div class="reveal in">
+      <p class="hero-eyebrow">Chennai's Private Wellness Sanctuary</p>
+      <h1>Relax Your Mind,<br>Heal Your Body,<br><em>Refresh Your Soul.</em></h1>
+      <p class="sub">Experience luxury wellness treatments crafted by certified therapists, set within a peaceful sanctuary of natural stone, warm light, and quiet ritual.</p>
+      <div class="hero-btns">
+        <a href="#booking" class="btn btn-gold btn-ripple"><svg><use href="#i-calendar"/></svg>Book Appointment</a>
+        <a href="#treatments" class="btn btn-ghost-light"><svg><use href="#i-leaf"/></svg>Explore Treatments</a>
+        <button class="btn btn-ghost-light" id="watchVideoBtn"><svg><use href="#i-play"/></svg>Watch Film</button>
+      </div>
+    </div>
+
+    <form class="search-card reveal" id="searchCard" onsubmit="return false;">
+      <div class="search-field">
+        <label for="sTreatment">Treatment</label>
+        <select id="sTreatment">
+          <option>Swedish Massage</option>
+          <option>Hot Stone Therapy</option>
+          <option>Balinese Massage</option>
+          <option>Ayurvedic Therapy</option>
+          <option>Facial Therapy</option>
+        </select>
+      </div>
+      <div class="search-field">
+        <label for="sDate">Date</label>
+        <input type="date" id="sDate">
+      </div>
+      <div class="search-field">
+        <label for="sTime">Time</label>
+        <input type="time" id="sTime">
+      </div>
+      <div class="search-field">
+        <label for="sGuests">Guests</label>
+        <select id="sGuests"><option>1 Guest</option><option>2 Guests</option><option>3 Guests</option><option>4+ Guests</option></select>
+      </div>
+      <div class="search-field">
+        <label for="sTherapist">Therapist</label>
+        <select id="sTherapist"><option>Any Available</option><option>Anjali Rao</option><option>Kavi Sundaram</option><option>Meera Nair</option></select>
+      </div>
+      <button class="btn btn-gold btn-ripple" id="heroBookBtn" type="submit"><svg><use href="#i-arrow-right"/></svg></button>
+    </form>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip" role="presentation" aria-hidden="true">
+  <div class="marquee-track">
+    <span><svg><use href="#i-leaf"/></svg>Certified Therapists<svg><use href="#i-droplet"/></svg>Organic Rituals<svg><use href="#i-flower"/></svg>Private Suites<svg><use href="#i-heart"/></svg>100% Hygiene<svg><use href="#i-sparkles"/></svg>International Standards</span>
+    <span><svg><use href="#i-leaf"/></svg>Certified Therapists<svg><use href="#i-droplet"/></svg>Organic Rituals<svg><use href="#i-flower"/></svg>Private Suites<svg><use href="#i-heart"/></svg>100% Hygiene<svg><use href="#i-sparkles"/></svg>International Standards</span>
+  </div>
+</div>
+
+<!-- FEATURED TREATMENTS -->
+<section id="treatments" class="section-pad">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Signature Rituals</p>
+      <h2>Featured Treatments</h2>
+      <p>Fifteen curated rituals blending ancient technique with modern therapeutic science — each performed in private, candlelit suites.</p>
+    </div>
+
+    <div class="tabs reveal" role="tablist" aria-label="Treatment categories">
+      <button class="tab-btn active" data-filter="all">All Treatments</button>
+      <button class="tab-btn" data-filter="massage">Massage</button>
+      <button class="tab-btn" data-filter="facial">Facial &amp; Body</button>
+      <button class="tab-btn" data-filter="therapy">Therapy</button>
+    </div>
+
+    <div class="grid-treatments reveal-stagger" id="treatmentsGrid"></div>
+
+    <div class="view-all-wrap reveal">
+      <a href="#packages" class="btn btn-outline">View All 15 Treatments <svg><use href="#i-arrow-right"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- PACKAGES -->
+<section id="packages" class="section-pad packages-section">
+  <div class="container">
+    <div class="section-head center reveal" style="margin-left:auto;margin-right:auto;">
+      <p class="eyebrow">Curated Journeys</p>
+      <h2>Spa Packages</h2>
+      <p>Multi-treatment journeys designed around a single intention — rest, renewal, celebration, or connection.</p>
+    </div>
+    <div class="grid-packages reveal-stagger" id="packagesGrid"></div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="section-pad">
+  <div class="container why-grid">
+    <div class="why-media reveal left">
+      <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?q=80&w=1400&auto=format&fit=crop" alt="Therapist preparing a private massage suite with warm towels and oils">
+      <div class="why-float">
+        <span class="num">12+</span>
+        <span class="lbl">Years crafting quiet luxury wellness experiences</span>
+      </div>
+    </div>
+    <div class="reveal right">
+      <p class="eyebrow">Why Choose Us</p>
+      <h2 style="font-size:clamp(28px,3.6vw,40px);">A Standard of Care Rooted in Craft</h2>
+      <p style="margin-top:16px; font-size:16px;">Every detail — from the pressure of a hand to the temperature of a towel — is considered. Our therapists train for years before joining the sanctuary.</p>
+
+      <div class="why-list" id="whyList"></div>
+    </div>
+  </div>
+</section>
+
+<!-- THERAPISTS -->
+<section id="therapists" class="section-pad" style="background:var(--beige);">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Our Practitioners</p>
+      <h2>Meet the Therapists</h2>
+      <p>Certified, internationally trained, and chosen for both skill and stillness of presence.</p>
+    </div>
+    <div class="grid-therapists reveal-stagger" id="therapistsGrid"></div>
+  </div>
+</section>
+
+<!-- WELLNESS EXPERIENCE -->
+<section id="wellness" class="section-pad">
+  <div class="container">
+    <div class="section-head center reveal">
+      <p class="eyebrow">Beyond Treatment</p>
+      <h2>The Wellness Experience</h2>
+      <p>Facilities designed for stillness — move between them freely as part of every visit.</p>
+    </div>
+    <div class="grid-wellness reveal-stagger" id="wellnessGrid"></div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" class="section-pad" style="background:var(--beige);">
+  <div class="container">
+    <div class="section-head center reveal">
+      <p class="eyebrow">A Visual Journey</p>
+      <h2>Inside the Sanctuary</h2>
+      <p>A glimpse into our rooms, rituals, and the quiet spaces between them.</p>
+    </div>
+    <div class="gallery-grid reveal" id="galleryGrid"></div>
+  </div>
+</section>
+
+<!-- SPA PRODUCTS -->
+<section class="section-pad">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Take It Home</p>
+      <h2>Spa Products</h2>
+      <p>Organic, small-batch formulations used in our treatment rooms — now for your own ritual at home.</p>
+    </div>
+    <div class="grid-products reveal-stagger" id="productsGrid"></div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="section-pad" style="background:var(--beige); padding-left:0; padding-right:0;">
+  <div class="container">
+    <div class="section-head center reveal">
+      <p class="eyebrow">Guest Stories</p>
+      <h2>Customer Reviews</h2>
+    </div>
+  </div>
+  <div class="reviews-track-wrap">
+    <div class="reviews-track" id="reviewsTrack"></div>
+  </div>
+</section>
+
+<!-- MEMBERSHIP -->
+<section id="membership" class="section-pad">
+  <div class="container">
+    <div class="section-head center reveal">
+      <p class="eyebrow">Belong to the Sanctuary</p>
+      <h2>Membership Tiers</h2>
+      <p>Priority access, exclusive rates, and rituals reserved only for our members.</p>
+    </div>
+    <div class="grid-membership reveal-stagger" id="membershipGrid"></div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="booking" class="section-pad booking-section">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Reserve Your Ritual</p>
+      <h2>Book an Appointment</h2>
+      <p>Reserve your suite, therapist, and time — a confirmation will follow within the hour.</p>
+    </div>
+
+    <div class="booking-grid">
+      <form class="booking-form reveal left" id="bookingForm" novalidate>
+        <div class="form-row">
+          <div class="field"><label for="bName">Full Name</label><input id="bName" type="text" placeholder="Your name" required></div>
+          <div class="field"><label for="bPhone">Phone Number</label><input id="bPhone" type="tel" placeholder="+91 00000 00000" required></div>
+        </div>
+        <div class="form-row">
+          <div class="field full"><label for="bEmail">Email Address</label><input id="bEmail" type="email" placeholder="you@email.com" required></div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label for="bTreatment">Treatment</label>
+            <select id="bTreatment">
+              <option value="4500">Swedish Massage — ₹4,500</option>
+              <option value="6200">Hot Stone Therapy — ₹6,200</option>
+              <option value="5800">Balinese Massage — ₹5,800</option>
+              <option value="5200">Ayurvedic Therapy — ₹5,200</option>
+              <option value="3800">Facial Therapy — ₹3,800</option>
+            </select>
+          </div>
+          <div class="field"><label for="bTherapist2">Therapist</label>
+            <select id="bTherapist2"><option>Any Available</option><option>Anjali Rao</option><option>Kavi Sundaram</option><option>Meera Nair</option><option>Rohan Iyer</option></select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label for="bDate">Date</label><input id="bDate" type="date" required></div>
+          <div class="field"><label for="bTime">Time</label><input id="bTime" type="time" required></div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label for="bGuests">Guests</label>
+            <select id="bGuests"><option value="1">1 Guest</option><option value="2">2 Guests</option><option value="3">3 Guests</option></select>
+          </div>
+          <div class="field"><label for="bCoupon2">Coupon Code</label><input id="bCoupon2" type="text" placeholder="Optional"></div>
+        </div>
+        <div class="form-row">
+          <div class="field full"><label for="bNotes">Special Request</label><textarea id="bNotes" placeholder="Allergies, pressure preference, occasion..."></textarea></div>
+        </div>
+        <button class="btn btn-primary btn-ripple" type="submit" style="width:100%;"><svg><use href="#i-calendar-check"/></svg>Confirm Booking</button>
+      </form>
+
+      <aside class="summary-card reveal right">
+        <h4>Booking Summary</h4>
+        <div class="summary-row"><span>Treatment</span><span id="sumTreatment">₹4,500</span></div>
+        <div class="summary-row"><span>Guests</span><span id="sumGuests">× 1</span></div>
+        <div class="summary-row"><span>Subtotal</span><span id="sumSubtotal">₹4,500</span></div>
+        <div class="summary-row"><span>GST (18%)</span><span id="sumGst">₹810</span></div>
+        <div class="summary-row"><span>Discount</span><span id="sumDiscount">− ₹0</span></div>
+        <div class="coupon-row">
+          <input type="text" id="couponInput" placeholder="Coupon: WELCOME10">
+          <button type="button" id="applyCoupon">Apply</button>
+        </div>
+        <div class="summary-row total"><span>Total</span><span class="val" id="sumTotal">₹5,310</span></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section class="section-pad" style="background:var(--beige);">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Journal</p>
+      <h2>Wellness &amp; Ritual Notes</h2>
+      <p>Reflections on rest, beauty, and the practice of slowing down.</p>
+    </div>
+    <div class="grid-blog reveal-stagger" id="blogGrid"></div>
+  </div>
+</section>
+
+<!-- NEWSLETTER CTA -->
+<section class="section-pad" style="padding-bottom:0;">
+  <div class="container">
+    <div class="cta-strip reveal">
+      <div>
+        <h3>Join our circle for early access to seasonal rituals &amp; member-only rates.</h3>
+        <p>One quiet email a month — no more.</p>
+      </div>
+      <form class="cta-form" id="newsletterForm" onsubmit="return false;">
+        <input type="email" placeholder="Enter your email" required>
+        <button class="btn btn-gold btn-ripple" type="submit">Subscribe</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section-pad">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Visit Us</p>
+      <h2>Get in Touch</h2>
+      <p>We're here to help plan your visit, tailor a package, or answer any question.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info reveal left">
+        <div class="c-item"><span class="icon"><svg><use href="#i-map-pin"/></svg></span><div><h5>Location</h5><p>14 Boat Club Road, Chennai, Tamil Nadu 600028</p></div></div>
+        <div class="c-item"><span class="icon"><svg><use href="#i-phone"/></svg></span><div><h5>Phone</h5><p>+91 98765 43210</p></div></div>
+        <div class="c-item"><span class="icon"><svg><use href="#i-message-circle"/></svg></span><div><h5>WhatsApp</h5><p>+91 98765 43211 — Instant response</p></div></div>
+        <div class="c-item"><span class="icon"><svg><use href="#i-mail"/></svg></span><div><h5>Email</h5><p>hello@serenitystone.spa</p></div></div>
+        <div class="c-item"><span class="icon"><svg><use href="#i-clock"/></svg></span><div><h5>Business Hours</h5><p>Mon – Sun · 9:00 AM – 9:00 PM</p></div></div>
+        <div class="c-socials">
+          <a href="#" class="icon-btn" aria-label="Instagram"><svg><use href="#i-instagram"/></svg></a>
+          <a href="#" class="icon-btn" aria-label="Facebook"><svg><use href="#i-facebook"/></svg></a>
+        </div>
+      </div>
+      <div class="map-embed reveal right">
+        <iframe title="Sanctuary location map" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=80.24%2C13.02%2C80.28%2C13.06&layer=mapnik"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#hero" class="logo">
+          <span class="mark"><i data-lucide="flower-2"></i></span>
+          <span>Serenity<br><small style="color:rgba(255,255,255,.5);">&amp; STONE SPA</small></span>
+        </a>
+        <p>A private sanctuary for rest, ritual, and renewal — crafted for those who value quiet luxury.</p>
+      </div>
+      <div>
+        <h6>Explore</h6>
+        <div class="flinks">
+          <a href="#treatments">Treatments</a>
+          <a href="#membership">Membership</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+      <div>
+        <h6>About</h6>
+        <div class="flinks">
+          <a href="#therapists">Our Therapists</a>
+          <a href="#wellness">Wellness</a>
+          <a href="#">Careers</a>
+          <a href="#">Press</a>
+        </div>
+      </div>
+      <div>
+        <h6>Legal</h6>
+        <div class="flinks">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Cancellation Policy</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> Serenity &amp; Stone Spa. All rights reserved.</span>
+      <div class="footer-socials">
+        <a href="#" aria-label="Instagram"><svg><use href="#i-instagram"/></svg></a>
+        <a href="#" aria-label="Facebook"><svg><use href="#i-facebook"/></svg></a>
+        <a href="#" aria-label="Twitter"><svg><use href="#i-twitter"/></svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- SPRITE: Lucide icons referenced via <use> -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs id="iconDefs"></defs>
+</svg>
+
+<script src="./script.js">
+</script>
+</body>
+</html>
